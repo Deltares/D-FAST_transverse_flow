@@ -15,12 +15,13 @@ include = [
 python = "~3.11.0"
 dfastio = { git = "https://github.com/Deltares/D-FAST_Commons.git", rev = "0.1.0" }
 d-fast-bank-erosion = { git = "https://github.com/Deltares/D-FAST_Bank_Erosion.git", tag = "3.0.1" }
-dfastmi = { git = "https://github.com/Deltares/D-FAST_Morphological_Impact", branch = "build/bump-up-versions"}
+dfastmi = { git = "https://github.com/Deltares/D-FAST_Morphological_Impact", branch = "research/bump-up-versions"}
 tqdm = "^4.67.1"
 xugrid = "^0.14.3"
 matplotlib = "^3.8.4"
 openpyxl = "^3.1.5"
 Pillow = "<11.2.0"  # Override dfastbe dependency
+certifi = "^2026.10.19" # older versions have eMudhra/emSign security issue
 
 
 [tool.poetry.group.dev.dependencies]

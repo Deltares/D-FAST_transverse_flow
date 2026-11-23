@@ -43,7 +43,7 @@ class CrossFlow:
         crit_values = crit_values[-1]
 
         for (xi, yi), crit_value in zip(xy_segments, crit_values):
-            ax.fill_between(xi, abs(yi), color="lightgrey", interpolate=True)
+            ax.fill_between(xi, yi, color="lightgrey", interpolate=True)
             crit_handle = ax.hlines(crit_value, xi[0], xi[-1], color="red", lw=1, ls="-")
             #ax.hlines(-crit_value, xi[0], xi[-1], color="red", lw=1, ls="-")
 

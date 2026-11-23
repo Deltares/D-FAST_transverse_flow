@@ -420,8 +420,8 @@ def run_tide_analysis(
     # ------------------------------------------------------------
     plotter.create_figure_tide_velocities(
         rkm,
-        [abs(tv) for tv in tv_ebb_list],
-        [abs(tv) for tv in tv_flood_list],
+        tv_ebb_list,
+        tv_flood_list,
         invertx,
         tide.fig_vel,
         include_difference=True,
@@ -459,7 +459,7 @@ def run_tide_analysis(
 
         plotter.create_figure(
             rkm,
-            [abs(tv) for tv in tv_qmax_plot],
+            tv_qmax_plot,
             xy_qmax_plot,
             crit_qmax_plot,
             invertx,

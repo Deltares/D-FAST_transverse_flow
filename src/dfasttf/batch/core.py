@@ -27,8 +27,8 @@ def run_analysis(
     # Loader returns both snapshot and tide datasets
     simulation_data, simulation_data_tide = load_simulation_data(configuration, section)
 
-    plot_actions = {
-        "1D": lambda: run_1d_analysis(
+    plot_actions = {}
+    plot_actions["1D"] = lambda: run_1d_analysis(
             configuration,
             section,
             simulation_data,
@@ -36,15 +36,16 @@ def run_analysis(
             variables,
             prof_line_df,
             riverkm,
-        ),
-        "2D": lambda: run_2d_analysis(
+        )
+
+    simulation_data = simulation_data_tide if configuration.general.bool_flags.get("tide", False) else simulation_data
+    plot_actions["2D"] = lambda: run_2d_analysis(
             configuration,
             section,
-            simulation_data_tide,
+            simulation_data,
             variables,
             prof_line_df,
-        ),
-    }
+        )
 
     plot_actions["both"] = lambda: (plot_actions["1D"](), plot_actions["2D"]())
 
